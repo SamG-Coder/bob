@@ -550,7 +550,7 @@ fn cmd_eval(o: &Opts) -> Result<(), String> {
         }
     }
     if !o.height_map.is_empty() {
-        if chosen.is_empty() || chosen.len() > 1 || !o.renders.is_empty() { return Err(st("height-map requires wood and optionally matching leaves")); }
+        if chosen.is_empty() || chosen.len() > 2 || !o.renders.is_empty() { return Err(st("height-map requires wood and optionally matching leaves")); }
         let seed = match chosen.at(0).1.growth_seed {
             Some((seed, false)) => seed,
             _ => return Err(st("height-map requires wood first")),
@@ -561,6 +561,11 @@ fn cmd_eval(o: &Opts) -> Result<(), String> {
         }
         let png = std::fs::read(&o.height_map).map_err(|e| read_failed(&o.height_map, &e))?;
         let mut detailed = crate::rings::wood_parts(input, &png).map_err(st)?;
+        if chosen.len() == 2 {
+            let leaves = &chosen.at(1).1;
+            if leaves.growth_seed != Some((seed, true)) {return Err(st("expected leaves with the same seed"));}
+            crate::shoots::crown(&mut detailed, export::authored_surface(leaves).ok_or_else(|| st("expected leaves"))?, seed);
+        }
         let names = ["Surface roots", "Bole", "Scaffold limbs", "Forks", "Twigs and lateral shoots", "Summer foliage", "Moss tufts", "Acorns"];
         chosen.clear();
         let mut part_index = 0usize;
