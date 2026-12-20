@@ -43,6 +43,7 @@ mod ops;
 mod real;
 mod render;
 mod roots;
+mod rings;
 mod text;
 
 #[unconfined]
