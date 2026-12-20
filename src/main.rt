@@ -39,6 +39,7 @@ mod mesh;
 mod ops;
 mod real;
 mod render;
+mod roots;
 mod text;
 
 #[unconfined]

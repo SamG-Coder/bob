@@ -433,6 +433,21 @@ impl Recipe<'_> {
             self.number("grooveDepth")?,
         );
         let mut mesh = self.stem_surface(&frames, sides, phase, &field, old, young)?;
+        if let Some(Value::Number(amount)) = self.get("surfaceRoots") {
+            if amount > rl(0.0) {
+                form.roots(
+                    &mut mesh,
+                    &anchors,
+                    &path,
+                    sides,
+                    seed,
+                    &mut rng,
+                    amount,
+                    self.number("barkScale")?,
+                    self.number("height")?,
+                );
+            }
+        }
         Ok(mesh)
     }
 }
