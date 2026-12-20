@@ -448,6 +448,12 @@ impl Recipe<'_> {
                 );
             }
         }
+        if let Some(Value::Number(count)) = self.get("branches") {
+            if count > rl(0.0) {
+                let limbs = self.crown(&anchors, &mut rng)?;
+                self.wood(&mut mesh, &limbs, &path, sides, old, young)?;
+            }
+        }
         Ok(mesh)
     }
 }
