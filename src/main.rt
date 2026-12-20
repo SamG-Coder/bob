@@ -34,6 +34,7 @@ mod csg;
 mod crown;
 mod export;
 mod growth;
+mod height;
 mod foliage;
 mod lang;
 mod math;
