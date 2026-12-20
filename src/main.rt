@@ -27,6 +27,7 @@ macro_rules! put {
 }
 
 mod at;
+mod bark;
 mod conv;
 mod cli;
 mod csg;
