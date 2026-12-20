@@ -3124,6 +3124,16 @@ fn stem_mesh(a: &Args) -> Result<Mesh, String> {
     }
     let surface = recipe.stem(seed, sides, intervals, vf(119.0, 104.0, 84.0), vf(185.0, 170.0, 140.0), &part).map_err(st)?;
     let mut mesh = surface_mesh(surface);
+    if let Some(sites) = a.get(99, "fruitSites") {
+        let points = to_pts3(sites).ok_or_else(|| st("fruitSites must be a list of points"))?;
+        let settings = a.get(99,"fruitOffsets").and_then(to_pts2).ok_or_else(|| st("expected fruitOffsets pairs"))?;
+        if settings.len() != points.len() || points.len()>58 {return Err(st("expected a pair for each fruit site, up to 58"));}
+        for i in 0..points.len() {
+            let (t,az) = *settings.at(i);
+            if t < rl(0.0) || t > rl(1.0) {return Err(st("fruit offset outside the twig segment"));}
+            mesh.fruit_sites.push((*points.at(i),t.0,az.0));
+        }
+    }
     if !is(&part, "raw") { mesh.growth_seed = Some((seed, is(&part, "leaves"))); }
     Ok(mesh)
 }

@@ -567,6 +567,8 @@ fn cmd_eval(o: &Opts) -> Result<(), String> {
             crate::shoots::crown(&mut detailed, export::authored_surface(leaves).ok_or_else(|| st("expected leaves"))?, seed);
             let tufts=crate::scatter::moss(&detailed.parts,seed);
             detailed.parts.push(tufts);
+            let accents = &chosen.at(0).1.fruit_sites;
+            detailed.parts.push(crate::fruit::acorns(&detailed.axes,seed,accents));
         }
         let names = ["Surface roots", "Bole", "Scaffold limbs", "Forks", "Twigs and lateral shoots", "Summer foliage", "Moss tufts", "Acorns"];
         chosen.clear();
