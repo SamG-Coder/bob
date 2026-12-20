@@ -46,6 +46,7 @@ mod roots;
 mod rings;
 mod shoots;
 mod scatter;
+mod fruit;
 mod sampling;
 mod ziggurat;
 mod text;
