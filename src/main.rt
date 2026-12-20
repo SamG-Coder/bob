@@ -44,6 +44,8 @@ mod real;
 mod render;
 mod roots;
 mod rings;
+mod sampling;
+mod ziggurat;
 mod text;
 
 #[unconfined]
