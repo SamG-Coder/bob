@@ -24,6 +24,12 @@ class GrowthTests(unittest.TestCase):
         x = run("x = stem(sides=8,intervals=4,seed=1)")["parts"]["x"]
         self.assertEqual((x["verts"], x["tris"]), (45, 64))
 
+    def test_invalid_part(self):
+        self.assertIn("stem part", run('x = stem(part="bad")', success=False))
+
+    def test_density_limit(self):
+        self.assertIn("density", run('x = stem(part="wood",branches=4,density=500)', success=False))
+
     def test_seeds_and_attributes(self):
         with tempfile.TemporaryDirectory() as directory:
             path = pathlib.Path(directory) / "tree.glb"
