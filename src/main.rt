@@ -45,6 +45,7 @@ mod render;
 mod roots;
 mod rings;
 mod shoots;
+mod scatter;
 mod sampling;
 mod ziggurat;
 mod text;
