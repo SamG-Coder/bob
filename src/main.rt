@@ -28,6 +28,7 @@ macro_rules! put {
 
 mod at;
 mod bark;
+mod compression;
 mod conv;
 mod cli;
 mod csg;
