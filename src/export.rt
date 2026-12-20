@@ -651,7 +651,7 @@ pub fn deflate(data: &[u8]) -> Vec<u8> {
     w.out
 }
 
-fn adler(data: &[u8]) -> u32 {
+pub fn adler(data: &[u8]) -> u32 {
     let mut a = 1u32;
     let mut b = 0u32;
     for x in data {

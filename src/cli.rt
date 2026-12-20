@@ -763,6 +763,12 @@ fn real_main() -> Result<(), String> {
             say(&cat!("bob ", VERSION, '\n'));
             Ok(())
         }
+        "height-maps" => {
+            if args.len() != 4 { return Err(st("usage: bob height-maps INPUT OUTPUT")); }
+            let data = std::fs::read(&args[2]).map_err(|e| read_failed(&args[2], &e))?;
+            let maps = crate::height::displacement_maps(&data).ok_or_else(|| st("expected square unfiltered 16-bit gray PNG"))?;
+            write_file(&args[3], &maps)
+        }
         "inspect" => {
             if args.len() < 3 {
                 return Err(st("inspect needs a file"));
