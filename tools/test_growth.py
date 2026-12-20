@@ -30,6 +30,11 @@ class GrowthTests(unittest.TestCase):
     def test_density_limit(self):
         self.assertIn("density", run('x = stem(part="wood",branches=4,density=500)', success=False))
 
+    def test_wrong_ring_layout(self):
+        msg = run('x = stem(part="wood",branches=3,sides=8)', "--height-map",
+                  "missing.png", success=False)
+        self.assertIn("128-sided", msg)
+
     def test_seeds_and_attributes(self):
         with tempfile.TemporaryDirectory() as directory:
             path = pathlib.Path(directory) / "tree.glb"
