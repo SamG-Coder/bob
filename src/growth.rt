@@ -452,6 +452,15 @@ impl Recipe<'_> {
             if count > rl(0.0) {
                 let limbs = self.crown(&anchors, &mut rng)?;
                 self.wood(&mut mesh, &limbs, &path, sides, old, young)?;
+                if !is(part, "raw") {
+                    let mut leaves = self.foliage(&limbs, vf(78.0, 117.0, 45.0), vf(189.0, 218.0, 88.0))?;
+                    let height = self.number("height")?;
+                    let size = self.number("leafSize")? * (1.0 / (height / 10.0)).min(rl(5.0));
+                    crate::foliage::shade(&mut mesh, &mut leaves, height, size);
+                    if is(part, "leaves") {
+                        return Ok(leaves);
+                    }
+                }
             }
         }
         Ok(mesh)

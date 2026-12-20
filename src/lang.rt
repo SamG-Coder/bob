@@ -3111,9 +3111,20 @@ fn stem_mesh(a: &Args) -> Result<Mesh, String> {
         return Err(st("invalid branch count, fork count or branch start"));
     }
     let part = a.word(99, "part", "raw");
-    if !is(&part, "raw") { return Err(st("expected raw stem part")); }
+    if !is(&part, "raw") && !is(&part, "leaves") && !is(&part, "wood") {
+        return Err(st("stem part must be raw, leaves or wood"));
+    }
+    if !is(&part, "raw") {
+        let rate = recipe.number("leafSpacing").map_err(st)?;
+        let density = recipe.number("density").map_err(st)?;
+        if branches < rl(1.0) || rate <= rl(0.0) || density < rl(0.0) || density / rate > rl(6.0)
+            || branches * forks * density / rate > rl(1200.0) {
+            return Err(st("invalid canopy density or branch count"));
+        }
+    }
     let surface = recipe.stem(seed, sides, intervals, vf(119.0, 104.0, 84.0), vf(185.0, 170.0, 140.0), &part).map_err(st)?;
     let mut mesh = surface_mesh(surface);
+    if !is(&part, "raw") { mesh.growth_seed = Some((seed, is(&part, "leaves"))); }
     Ok(mesh)
 }
 
