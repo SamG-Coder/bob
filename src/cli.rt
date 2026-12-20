@@ -569,6 +569,7 @@ fn cmd_eval(o: &Opts) -> Result<(), String> {
             detailed.parts.push(tufts);
             let accents = &chosen.at(0).1.fruit_sites;
             detailed.parts.push(crate::fruit::acorns(&detailed.axes,seed,accents));
+            crate::joints::finish(&mut detailed.parts,chosen.at(0).1.joint_anchor);
         }
         let names = ["Surface roots", "Bole", "Scaffold limbs", "Forks", "Twigs and lateral shoots", "Summer foliage", "Moss tufts", "Acorns"];
         chosen.clear();
