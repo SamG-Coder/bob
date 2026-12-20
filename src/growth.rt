@@ -1,0 +1,10 @@
+use crate::math::{Real, V3};
+
+#[derive(Drop, Clone, Debug)]
+pub struct Surface {
+    pub positions: Vec<V3>,
+    pub normals: Vec<V3>,
+    pub colours: Vec<V3>,
+    pub uvs: Vec<[Real; 2]>,
+    pub indices: Vec<usize>,
+}
