@@ -829,8 +829,8 @@ fn real_main() -> Result<(), String> {
         "tree-maps" => {
             if args.len() != 3 { return Err(st("usage: bob tree-maps DIRECTORY")); }
             let folder=&args[2];
-            for kind in ["bark"] {
-                let maps=crate::plant_maps::bark();
+            for kind in ["bark","leaf"] {
+                let maps=if is(kind,"bark") {crate::plant_maps::bark()} else {crate::plant_maps::leaves()};
                 for (name,data) in maps {
                     let file=match name {
                         "color" => cat!(folder,"/",kind,"_basecolor.png"),
