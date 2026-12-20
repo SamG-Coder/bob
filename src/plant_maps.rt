@@ -102,3 +102,31 @@ pub fn bark() -> Vec<(&'static str, Vec<u8>)> {
     output.push(("height", encode(&maps.height, 4096, 1, 16, 2)));
     output
 }
+
+pub fn leaves() -> Vec<(&'static str, Vec<u8>)> {
+    let mut variants = Vec::new();
+    for variant in 0..4usize {
+        variants.push(crate::leaf_maps::blade(variant, 1024));
+    }
+    let stack = |channels: usize| {
+        let mut pixels = Vec::with_capacity(2048usize.times(2048).times(channels));
+        let width = 1024usize.times(channels);
+        for row in 0..2048usize {
+            let y = 2047usize.minus(row);
+            for side in [0usize, 1] {
+                let item = variants.at((y / 1024).times(2).plus(side));
+                let data = if channels == 4 {
+                    &item.color
+                } else if channels == 3 {
+                    &item.normal
+                } else {
+                    &item.roughness
+                };
+                let start = (y % 1024).times(width);
+                pixels.extend_from_slice(data.span(start, start.plus(width)));
+            }
+        }
+        pixels
+    };
+    surface(stack(4), stack(3), stack(1), 2048, 4, 4)
+}
