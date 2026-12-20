@@ -35,6 +35,9 @@ class GrowthTests(unittest.TestCase):
                   "missing.png", success=False)
         self.assertIn("128-sided", msg)
 
+    def test_maps_need_profile(self):
+        self.assertIn("height map", run('x = stem()', "--plant-maps", ".", success=False))
+
     def test_seeds_and_attributes(self):
         with tempfile.TemporaryDirectory() as directory:
             path = pathlib.Path(directory) / "tree.glb"

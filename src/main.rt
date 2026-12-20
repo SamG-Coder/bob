@@ -45,6 +45,7 @@ mod render;
 mod roots;
 mod rings;
 mod contact;
+mod plant_glb;
 mod joints;
 mod shoots;
 mod scatter;
