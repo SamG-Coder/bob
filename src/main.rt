@@ -44,6 +44,7 @@ mod real;
 mod render;
 mod roots;
 mod rings;
+mod contact;
 mod joints;
 mod shoots;
 mod scatter;

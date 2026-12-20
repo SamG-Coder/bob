@@ -423,6 +423,7 @@ pub fn finish(parts: &mut Vec<Surface>, anchor: Option<V3>) {
         join(parts.at_mut(2), &mut fork, point);
     }
     *parts.at_mut(3) = fork;
+    crate::contact::roots(parts.at_mut(0));
     for i in [1usize, 2, 3] {
         limb_caps(parts.at_mut(i));
     }
